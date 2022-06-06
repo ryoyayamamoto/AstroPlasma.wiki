@@ -13,7 +13,7 @@
 
 # なぜghost cellが必要なのか
 具体例
-![https://github.com/kennmasa28/AstroPlasma/blob/main/fig/Imagepsi0000.png](https://boostnote.io/api/teams/OK108fxyF/files/0bf69886f6e90d4059f64cee3cc126545bea75a5caf4ecc59f40d22f15ddb2e3-Imagepsi0000.png)
+![](https://github.com/kennmasa28/AstroPlasma/blob/main/fig/Imagepsi0000.png)
 これは僕の計算をplotlib.polar_to_cartで可視化した例の一つである。
 box sizeは$$[1.0, 200] \times [0,\pi]$$の範囲。
 しかし図を見ると、極付近で磁場がなぜかはげてるし、rの外側境界付近でも磁場がはげてる。
