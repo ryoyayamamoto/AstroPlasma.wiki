@@ -25,7 +25,7 @@ slc.save('test18_imyt.png')
 
 
 今、柴田の三次元フレアのシミュレーションデータを読み込ませています。結果は以下の通り。
-
+![](https://github.com/kennmasa28/AstroPlasma/blob/main/fig/test18_imyt.png)
 
 * `yt.load`でathdfデータを読み込むのですが、何も座標系を指定しない場合はカーテシアンになります。別の座標系を使う場合は、引数にgeometry_override="polar"等を加えてください。
 * yt.loadの引数`units_override`にて、シミュレーションユニットと実際の物理量の変換を教えてあげることができます。
