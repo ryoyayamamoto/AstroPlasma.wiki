@@ -28,9 +28,13 @@ export CPATH=$CPATH:$HDF5_INC
 export LIBRARY_PATH=$LIBRARY_PATH:$HDF5_LIB
 ```
 
+## ジョブの入れ方
+
+
+
 ## ポイントについて
 SQUIDはXC50と違い、アカウントごとに使えるノード数に限界が定められているわけではなく、すべてのユーザーが上限量までノードを使用することができます。上限ノードは[こちら](http://www.hpc.cmc.osaka-u.ac.jp/system/manual/squid-use/jobclass/)に書かれていますが、例えばSQUIDキューにジョブを投げる場合は512ノード（×76コア）の計算資源まで使えます。その代わり、SQUIDでは申請課題ごとに「ポイント」が割り当てられ、計算資源を使うたびにポイントが消費されます。消費するポイントは[こちら](http://www.hpc.cmc.osaka-u.ac.jp/system/manual/point/)に書かれていますが、例えば季節係数を1として汎用CPUノート群で10ノードを使用する計算を24時間行った場合、約36ポイントを消費します。  
   
 残りのポイント数を調べるときは、`usage_view`コマンドで確認できます。このポイントは個人あたりではなく、グループで共通なので気を付けてください。ちなみに高棹グループには最初47968ポイントありました。
 
-山本くんがポイントを管理するスプレッドシートを準備中？
+山本くんがポイントを管理するスプレッドシートを作成してくれました。[こちら](https://docs.google.com/spreadsheets/d/1efg4Xlnr70MPeA5f1oTXulrHcH7sNYAJV_uDwavTCRk/edit#gid=0)
