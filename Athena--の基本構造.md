@@ -1,6 +1,7 @@
 # Athena++の基本構造
 Athena++とは、磁気流体方程式を近似リーマン解法とConstrained Transport法を合わせて解くC++によるプログラムである。基本的な使い方は[公式ドキュメント](https://github.com/PrincetonUniversity/athena/wiki)や[富田さんによるチュートリアル](https://www.astr.tohoku.ac.jp/~tomida/athena/tutorial.html)を参照してほしい。このページは、Athena++の使い方ではなく、Athena++の内部構造を理解することを目的としたドキュメントである。
-
+  
+  
 ## Athena++がやることリスト
 Athena++は以下の方程式系を解くプログラムである。
 ![](https://github.com/kennmasa28/AstroPlasma/blob/main/fig/beq.PNG)
@@ -29,27 +30,37 @@ Athena++は有限体積法による計算を行うので、まず空間を有限
 ### 7.アウトプット
 計算結果をデータ出力する。データのアウトプットはoutputフォルダに入っているプログラムが担当する。
 
-
+  
+  
 ## タスクリスト
 前節で羅列した仕事のうち、4,5,6に関わる部分はTaskListと呼ばれるクラスによって管理されている。task_list/time_integrator.cppというプログラムで全てのタスクは定義され、全ての仕事には「～が完了したらこのタスクを開始する」のようなタスク開始条件が決められている。
-
+  
+  
 ## 全体の統括と制御
 Athena++の中心となるプログラムは`main.cpp`である。プログラムを開始すると`main.cpp`の中の`main`関数から命令の実行が始まる。main.cppの中でも特に重要なパートをいくつか紹介する。
+  
 ```
 ptlist = new TimeIntegratorTaskList(pinput, pmesh);
 ```
+まずここでタスクリストを初期化し、種々のタスクを定義する。
+  
 ```
 pmesh->Initialize(res_flag, pinput);
 ```
+ここでpgenファイルに書いた初期条件を呼び出す。
+  
 ```
  while ((pmesh->time < pmesh->tlim) &&
          (pmesh->nlim < 0 || pmesh->ncycle < pmesh->nlim)) {
 ...
 }
 ```
+ここがメインループである。時間またはcycleが一定に達するまでこのループを繰り返す。
+  
 ```
 for (int stage=1; stage<=ptlist->nstages; ++stage) {
       ptlist->DoTaskListOneStage(pmesh, stage);
 ...
 }
 ```
+これは先ほどのメインループの中にある。これはあらかじめ定義しておいたTaskListをもとに一つずつタスクを実行する部分である。つまり、フラックスの計算やらソース項の計算やらあらゆるタスクはこの部分から呼び出されている。
