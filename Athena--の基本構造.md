@@ -4,7 +4,7 @@ Athena++とは、磁気流体方程式を近似リーマン解法とConstrained 
 ## Athena++がやることリスト
 Athena++は以下の方程式系を解くプログラムである。
 ![](https://github.com/kennmasa28/AstroPlasma/blob/main/fig/beq.PNG)
-ただし今表示してある方程式には粘性項や熱伝導項、磁気拡散項などは入っていないので注意！
+今表示してある方程式には粘性項や熱伝導項、磁気拡散項などは入っていないが、もちろんAthena++では設定次第でこれらの項を取り入れた計算もできる。
 
 この方程式系を解くために、Athena++は以下のことをする。
 
@@ -29,3 +29,27 @@ Athena++は有限体積法による計算を行うので、まず空間を有限
 ### 7.アウトプット
 計算結果をデータ出力する。データのアウトプットはoutputフォルダに入っているプログラムが担当する。
 
+
+## タスクリスト
+前節で羅列した仕事のうち、4,5,6に関わる部分はTaskListと呼ばれるクラスによって管理されている。task_list/time_integrator.cppというプログラムで全てのタスクは定義され、全ての仕事には「～が完了したらこのタスクを開始する」のようなタスク開始条件が決められている。
+
+## 全体の統括と制御
+Athena++の中心となるプログラムは`main.cpp`である。プログラムを開始すると`main.cpp`の中の`main`関数から命令の実行が始まる。main.cppの中でも特に重要なパートをいくつか紹介する。
+```
+ptlist = new TimeIntegratorTaskList(pinput, pmesh);
+```
+```
+pmesh->Initialize(res_flag, pinput);
+```
+```
+ while ((pmesh->time < pmesh->tlim) &&
+         (pmesh->nlim < 0 || pmesh->ncycle < pmesh->nlim)) {
+...
+}
+```
+```
+for (int stage=1; stage<=ptlist->nstages; ++stage) {
+      ptlist->DoTaskListOneStage(pmesh, stage);
+...
+}
+```
