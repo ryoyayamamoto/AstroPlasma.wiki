@@ -9,7 +9,14 @@
 [球座標からデカルト座標に変換する例](https://stackoverflow.com/questions/2164570/reprojecting-polar-to-cartesian-grid)
 
 # ghost cellまで含んだ補間ができるplolar_to_cart
+[コードはこちら](https://drive.google.com/drive/folders/1LNjzgxoWBXfkUD2xuW-wwC0nKExRmeoI?usp=sharing)
+plotlib.pyに新たに加えた関数：
+> make_x1_with_ghost : ゴーストセル入りのx1方向の座標の配列を返す。
+> make_x2_with_ghost : ゴーストセル入りのx2方向の座標の配列を返す。
+> make_quan_with_ghost : ゴーストセル入りの物理量のr-thetaの配列を返す。primだけ対応。
+> polarplot_rt_with_ghost : しかるべき変数を入れたらゴーストセル入りの結果をプロットしてくれる。
 
+その他使い方はファイルを参照してください。
 
 # なぜghost cellが必要なのか
 具体例
