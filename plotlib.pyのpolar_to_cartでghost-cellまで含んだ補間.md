@@ -9,7 +9,7 @@
 [球座標からデカルト座標に変換する例](https://stackoverflow.com/questions/2164570/reprojecting-polar-to-cartesian-grid)
 
 # ghost cellまで含んだ補間ができるplolar_to_cart
-準備中
+
 
 # なぜghost cellが必要なのか
 具体例
