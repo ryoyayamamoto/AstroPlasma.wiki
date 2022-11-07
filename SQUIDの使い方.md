@@ -40,13 +40,13 @@ export LIBRARY_PATH=$LIBRARY_PATH:$HDF5_LIB
 > #------- Program execution -----------  
 > module load BaseCPU/2021  
 > NCORE=500  
-> WORKDIR=/sqfs2/cmc/1/home/u6b550/athena_L/work/flare03/test./  
+> WORKDIR=/sqfs2/cmc/1/work/K2208/u6b550/test01/  
 > INPUT=athinput.flare03  
 > cd $WORKDIR  
-> EXEC_COM=/sqfs2/cmc/1/home/u6b550/athena_L/bin/athena  
+> EXEC_COM=/sqfs2/cmc/1/home/u6b550/athena/bin/athena  
 > mpirun -np $NCORE $EXEC_COM -i $INPUT > output-00.txt
   
-`-b`で使用するノード数を指定します。1ノード76コアなので、500コア使いたいときは7ノードほど指定すれば十分です。また、`-T intmpi`でインテルMPIを並列計算に使うMPIとして使用できます。最後は`mpirun`で実行です。
+`-b`で使用するノード数を指定します。1ノード76コアなので、500コア使いたいときは7ノードほど指定すれば十分です。また、`-T intmpi`でインテルMPIを並列計算に使うMPIとして使用できます。最後は`mpirun`で実行です。'1/home/(アカウント名)/'以下のディレクトリは10GBしか容量がないので、ここにはコードを置くにとどめ、アウトプットファイルは'1/work/K2208/（アカウント名）/'以下のフォルダに出力すること。
 
 ## ポイントについて
 SQUIDはXC50と違い、アカウントごとに使えるノード数に限界が定められているわけではなく、すべてのユーザーが上限量までノードを使用することができます。上限ノードは[こちら](http://www.hpc.cmc.osaka-u.ac.jp/system/manual/squid-use/jobclass/)に書かれていますが、例えばSQUIDキューにジョブを投げる場合は512ノード（×76コア）の計算資源まで使えます。その代わり、SQUIDでは申請課題ごとに「ポイント」が割り当てられ、計算資源を使うたびにポイントが消費されます。消費するポイントは[こちら](http://www.hpc.cmc.osaka-u.ac.jp/system/manual/point/)に書かれていますが、例えば季節係数を1として汎用CPUノート群で10ノードを使用する計算を24時間行った場合、約36ポイントを消費します。  
