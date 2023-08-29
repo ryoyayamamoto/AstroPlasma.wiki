@@ -47,11 +47,42 @@ export LIBRARY_PATH=/opt/local/Anaconda/anaconda3/lib:$LIBRARY_PATH
 python /mwork0/yamamotory/python_fluxtrans/FluxtransPsiAnimation.py fluxtrans_slim30 > log_psi
 python /mwork0/yamamotory/python_fluxtrans/Fluxtrans1DAnimation.py fluxtrans_slim30 > log_1D
 ```
-
 このようになる。
 これは、athenaを実行した後、pythonで可視化するためのjob.shの一例。
 もしかしたら、exportでもう少しさぼれる部分があるかもしれないが、とりあえずこれで確実に動く。
 
-要するに、pbsのworking directoryに移動すると、~/.bashrcとかで環境を整えたやつが全く反映されなくて、working directoryに移動したときに逐一pathを通す必要があるということだ。
+コンパイル時もジョブスクリプトを作成する必要がある。
+以下はその例:
+```
+#! /bin/sh
+#PBS -r y
+#PBS -m abe
+#PBS -q short
+#PBS -o log.out
+#PBS -e log.err
+#PBS -N make
+#PBS -M ryoyamamoto98@gmail.com
+
+# Go to this job's working directory
+cd $PBS_O_WORKDIR
+
+# import module
+source /usr/share/Modules/init/sh
+module load anaconda gcc
+
+export HDF5_HOME=/opt/local/Anaconda/anaconda3
+export PATH=/opt/local/Anaconda/anaconda3/include:$PATH
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/local/Anaconda/anaconda3/lib
+export CPATH=/opt/local/Anaconda/anaconda3/include:$CPATH
+export LIBRARY_PATH=/opt/local/Anaconda/anaconda3/lib:$LIBRARY_PATH
+
+# Run your executable
+python configure.py --prob fluxtrans --coord spherical_polar -hdf5
+make clean
+make -j
+```
+
+
+要はpbsのworking directoryに移動すると、~/.bashrcとかで環境を整えたやつが全く反映されず、working directoryに移動したときに逐一pathを通す必要があると。
 
 これは、user間でshareできるモジュールについてのスクリプトだが、自分でmoduleをダウンロードしたとしても同様の処理が必要だと思われる。
