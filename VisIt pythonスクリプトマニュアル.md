@@ -7,16 +7,16 @@ Python scriptによるVisItでの可視化。参考：[VisIt公式マニュア�
 visit -nowin -cli -s file.py
 ```
 
-*-nowin ：VisItがウィンドウを表示せずに実行される
-*-cli：VisItがコマンドラインインターフェース (CLI) モードで実行される
-*-s : スクリプトファイル指定
+* -nowin ：VisItがウィンドウを表示せずに実行される
+* -cli：VisItがコマンドラインインターフェース (CLI) モードで実行される
+* -s : スクリプトファイル指定
 
 ## ファイルの説明
  athena_st/athena_master/python-devブランチの、vis/python/visit というディレクトリにサンプルファイルが置いてあります。
  ここではこれらのファイルの中身をメモしておきます。
 
 # ライブラリ
-* annotation.py : 軸設定や色、凡例表示、MHD変数設定など
+* annotation.py : 軸設定や色、凡例表示、MHD変数設定など。
 軸ラベルやタイトル、user名やdata名の表示設定。dimision=2or3. 
   * pseudocolor(PseudocolorAtts, colortable, scale) :　カラーバーの設定。colortableはDefault, gray, magma, viridisなど自由に設定。
 scale = Linear or Log or Skew
@@ -26,12 +26,12 @@ scale = Linear or Log or Skew
   * expressions(dimension)：athena/vis/visit/athdf_MHD_primitive.xmlによる磁場・速度ベクトル設定
 
 * function.py：磁力線描画, volume rendering の設定など
-関数一覧
-  * pseudocolor(PseudocolorAtts, colortable, scale)：磁力線の色をここで設定。
-  * integral_curve(IntegralCurveAtts, pointList)：磁力線描画。メインファイルで読み込んだpointList配列データから生成。pointListは自分で用意します。
-  * view2d()：2次元用。表示画像のスケール調整。
-  * view3d()：3次元用。表示アングルの設定。
-  * volume(VolumeAtts)：volume renderingの設定。
+  * 関数一覧
+    * pseudocolor(PseudocolorAtts, colortable, scale)：磁力線の色をここで設定。
+    * integral_curve(IntegralCurveAtts, pointList)：磁力線描画。メインファイルで読み込んだpointList配列データから生成。pointListは自分で用意します。
+    * view2d()：2次元用。表示画像のスケール調整。
+    * view3d()：3次元用。表示アングルの設定。
+    * volume(VolumeAtts)：volume renderingの設定。
 
 # メインスクリプトの例
 test.pyがVisItの基本描画スクリプトです。path設定、 データファイル、pointListファイルを用意すれば動くようになっています。
